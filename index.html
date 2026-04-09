@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSCG × Gonzaga NIL — Fall 2025</title>
+<style>
+  :root {
+    --bg:      #001535;
+    --surface: #002967;
+    --card:    #002060;
+    --border:  #1a4a8a;
+    --accent:  #5b9bd5;
+    --red:     #BA0C2F;
+    --text:    #ffffff;
+    --muted:   #8bafd4;
+    --green:   #3fb950;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.6; }
+
+  /* ── Header ── */
+  header {
+    background: var(--surface);
+    border-bottom: 3px solid var(--red);
+    padding: 28px 32px 24px;
+  }
+  .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .header-title { font-size: 26px; font-weight: 700; letter-spacing: -.5px; }
+  .header-title span { color: var(--red); }
+  .header-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .header-meta { text-align: right; }
+  .header-meta .season { font-size: 13px; color: var(--muted); }
+  .header-meta .team { font-size: 13px; margin-top: 6px; color: var(--accent); }
+
+  /* ── Nav ── */
+  nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; }
+  nav button {
+    background: none; border: none; border-bottom: 3px solid transparent;
+    color: var(--muted); cursor: pointer; padding: 14px 24px;
+    font-size: 14px; font-weight: 500; white-space: nowrap; transition: all .15s;
+  }
+  nav button:hover  { color: var(--text); }
+  nav button.active { color: var(--text); border-bottom-color: var(--red); }
+
+  /* ── Main ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 60px; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+
+  /* ── Typography ── */
+  h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  h4 { font-size: 14px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  p { color: #c8ddf0; font-size: 14px; line-height: 1.7; }
+
+  /* ── Cards ── */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; margin-bottom: 20px; }
+  .card-grid { display: grid; gap: 16px; }
+  .card-grid.col2 { grid-template-columns: 1fr 1fr; }
+  .card-grid.col3 { grid-template-columns: repeat(3, 1fr); }
+  @media(max-width:760px){ .card-grid.col2,.card-grid.col3 { grid-template-columns: 1fr; } }
+
+  /* ── Stat row ── */
+  .stat-row { display: flex; flex-wrap: wrap; gap: 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 28px; }
+  .stat-item { flex: 1 1 160px; padding: 22px 20px; border-right: 1px solid var(--border); text-align: center; }
+  .stat-item:last-child { border-right: none; }
+  .stat-val { font-size: 36px; font-weight: 800; color: var(--red); line-height: 1; }
+  .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+  /* ── Section divider ── */
+  .section-head { display: flex; align-items: center; gap: 12px; margin: 32px 0 16px; }
+  .section-head h2 { margin: 0; }
+  .section-head .line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── Goal cards ── */
+  .goal { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+  .goal-num { width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .goal-text h4 { margin: 0 0 4px; color: var(--text); text-transform: none; letter-spacing: 0; font-size: 14px; }
+  .goal-text p { font-size: 13px; }
+
+  /* ── Evidence items ── */
+  .evidence-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .evidence-item:last-child { border-bottom: none; }
+  .ev-stat { font-size: 28px; font-weight: 800; color: var(--accent); min-width: 80px; line-height: 1; }
+  .ev-text { font-size: 13px; color: #c8ddf0; }
+  .ev-text strong { color: var(--text); display: block; font-size: 14px; margin-bottom: 2px; }
+
+  /* ── Case study ── */
+  .case-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; }
+  .case-card .case-title { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 6px; }
+  .case-card .case-tag { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px; }
+  .case-card ul { padding-left: 18px; }
+  .case-card li { font-size: 13px; color: #c8ddf0; margin-bottom: 4px; }
+  .case-card .takeaway { margin-top: 10px; font-size: 12px; color: var(--accent); font-style: italic; }
+
+  /* ── Scoring system ── */
+  .score-metric { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .score-metric:last-child { border-bottom: none; }
+  .score-weight { font-size: 22px; font-weight: 800; color: var(--red); min-width: 52px; }
+  .score-name { font-weight: 600; font-size: 14px; }
+  .score-desc { font-size: 13px; color: var(--muted); }
+
+  /* ── Partner cards ── */
+  .partner-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+  .partner-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+  .partner-name { font-size: 17px; font-weight: 700; }
+  .partner-industry { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .score-badge { background: var(--surface); border: 2px solid var(--red); border-radius: 8px; padding: 6px 14px; text-align: center; }
+  .score-badge .score-num { font-size: 24px; font-weight: 800; color: var(--red); line-height: 1; }
+  .score-badge .score-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .score-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+  .score-bar-item { text-align: center; }
+  .score-bar-item .bar-label { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+  .score-bar-item .dots { display: flex; gap: 3px; justify-content: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+  .dot.filled { background: var(--accent); }
+  .dot.filled.red { background: var(--red); }
+  .partner-budget { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .partner-budget span { color: var(--green); font-weight: 600; }
+  .campaign-badge { background: var(--surface); border-left: 3px solid var(--red); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 12px; }
+  .campaign-badge .badge-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; }
+  .campaign-badge .badge-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .campaign-badge .badge-desc { font-size: 12px; color: #c8ddf0; margin-top: 3px; }
+
+  /* ── Campaign detail ── */
+  .campaign-detail { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 20px; }
+  .campaign-detail .cd-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .cd-company { font-size: 12px; color: var(--muted); }
+  .cd-name { font-size: 18px; font-weight: 700; }
+  .cd-tag { background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
+  .why-list { list-style: none; padding: 0; }
+  .why-list li { padding: 7px 0 7px 20px; position: relative; font-size: 13px; color: #c8ddf0; border-bottom: 1px solid var(--border); }
+  .why-list li:last-child { border-bottom: none; }
+  .why-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+  /* ── Team section ── */
+  .team-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .team-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 13px; }
+  .team-pill.pm { border-color: var(--red); color: var(--red); }
+
+  /* ── Disclaimer ── */
+  .disclaimer { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin-top: 24px; }
+  .disclaimer p { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  /* ── Footer ── */
+  footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; padding: 20px; font-size: 12px; color: var(--muted); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-title">Gonzaga Sport Consulting Group <span>×</span> Gonzaga NIL</div>
+      <div class="header-sub">Final Deliverable — Brand Partnership Strategy & Campaign Development</div>
+    </div>
+    <div class="header-meta">
+      <div class="season">Fall 2025</div>
+      <div class="team">10-Week Engagement</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('overview', this)">Executive Summary</button>
+  <button onclick="showTab('roi', this)">ROI Evidence</button>
+  <button onclick="showTab('partners', this)">Partner Analysis</button>
+  <button onclick="showTab('campaigns', this)">Campaign Concepts</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════ EXECUTIVE SUMMARY ═══════════════ -->
+<div id="tab-overview" class="tab active">
+
+  <h2>Project Overview</h2>
+  <p class="sub">A 10-week engagement to identify high-potential NIL partners, demonstrate ROI, and develop pitch-ready campaign concepts for the Inland Northwest.</p>
+
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-val">6</div><div class="stat-lbl">Partner Recommendations</div></div>
+    <div class="stat-item"><div class="stat-val">10+</div><div class="stat-lbl">Campaign Concepts Developed</div></div>
+    <div class="stat-item"><div class="stat-val">4</div><div class="stat-lbl">NIL Case Studies Analyzed</div></div>
+    <div class="stat-item"><div class="stat-val">6</div><div class="stat-lbl">Industries Evaluated</div></div>
+    <div class="stat-item"><div class="stat-val">3</div><div class="stat-lbl">Pitch-Ready Deliverables</div></div>
+  </div>
+
+  <div class="section-head"><h2>Purpose</h2><div class="line"></div></div>
+  <div class="card">
+    <p>Our goal is to build a system that identifies the right local partners for Gonzaga NIL, demonstrate clear value to those partners, and translate that into bold, innovative campaign ideas. The project centers on uncovering high-potential brands in the Inland Northwest and showing how collaboration with Gonzaga NIL generates meaningful return on investment.</p>
+    <p style="margin-top:12px">The final outcome is a set of pitch-ready campaigns designed to strengthen Gonzaga NIL's brand partnerships and drive long-term growth.</p>
+  </div>
+
+  <div class="section-head"><h2>Project Goals</h2><div class="line"></div></div>
+  <div class="card-grid col3">
+    <div class="goal">
+      <div class="goal-num">1</div>
+      <div class="goal-text">
+        <h4>Demonstrate Value</h4>
+        <p>ROI research and analysis to show partners the measurable impact of NIL partnerships.</p>
+      </div>
+    </div>
+    <div class="goal">
+      <div class="goal-num">2</div>
+      <div class="goal-text">
+        <h4>Build a Scoring System</h4>
+        <p>A repeatable, weighted framework to identify and rank high-potential local partners.</p>
+      </div>
+    </div>
+    <div class="goal">
+      <div class="goal-num">3</div>
+      <div class="goal-text">
+        <h4>Create Campaign Ideas</h4>
+        <p>Bold, innovative, and authentic activations connecting student-athletes with brands.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>What We Delivered</h2><div class="line"></div></div>
+  <div class="card-grid col2">
+    <div class="card">
+      <h4>ROI Research Package</h4>
+      <p>Industry data, Nielsen reports, and 4 NIL-specific case studies demonstrating how partnerships drive measurable outcomes including engagement, sales lift, and brand trust.</p>
+    </div>
+    <div class="card">
+      <h4>Pitch-Ready Materials</h4>
+      <p>One-pager and two branded brochures designed for outreach to prospective partners — combining ROI data with Gonzaga's brand story.</p>
+    </div>
+    <div class="card">
+      <h4>Brand Scoring System</h4>
+      <p>A weighted 4-metric framework scoring brands on Audience Fit, Prior Sports Spend, Social Media Activity, and Shared Gonzaga Values with a marketing budget feasibility filter.</p>
+    </div>
+    <div class="card">
+      <h4>6 Partner Profiles + Campaigns</h4>
+      <p>Deep-dive company profiles with scoring summaries, creative campaign concepts, execution details, and rationale for each of the 6 recommended partners.</p>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Project Team</h2><div class="line"></div></div>
+  <div class="card">
+    <h4>Gonzaga Sport Consulting Group</h4>
+    <div class="team-row">
+      <div class="team-pill pm">Paige Olson — Project Manager</div>
+      <div class="team-pill">Nate Galit</div>
+      <div class="team-pill">Lauren Smith</div>
+      <div class="team-pill">Kai Knudsen</div>
+      <div class="team-pill">Thomas Banzhof</div>
+    </div>
+    <p style="margin-top:14px;font-size:13px">Supervised by Jake Scalzo, Director</p>
+  </div>
+
+  <div class="disclaimer">
+    <p><strong>Disclaimer:</strong> The Gonzaga Sport Consulting Group (GSCG) is a student-run club. All work products are for educational purposes only. Members are not acting as employees of the university and are not working in an official capacity on behalf of Gonzaga University.</p>
+  </div>
+
+</div>
+
+<!-- ═══════════════ ROI EVIDENCE ═══════════════ -->
+<div id="tab-roi" class="tab">
+
+  <h2>ROI Evidence</h2>
+  <p class="sub">Industry research and NIL-specific case studies demonstrating that athlete partnerships drive measurable, trackable business outcomes.</p>
+
+  <div class="section-head"><h2>Key Data Points</h2><div class="line"></div></div>
+  <div class="card">
+    <div class="evidence-item">
+      <div class="ev-stat">67%</div>
+      <div class="ev-text"><strong>Athlete Partnerships Drive Trust</strong>Of global fans say brands sponsoring their favorite competitions are more interesting. Partnering with Gonzaga athletes leverages preexisting fan loyalty and increases credibility. <em>(Nielsen)</em></div>
+    </div>
+    <div class="evidence-item">
+      <div class="ev-stat">10–15%</div>
+      <div class="ev-text"><strong>Higher Engagement Than Traditional Influencers</strong>Average engagement rate for college athletes vs. 1–3% for influencers. Higher rates signal stronger audience connection and meaningful interaction. <em>(ThinkRadius)</em></div>
+    </div>
+    <div class="evidence-item">
+      <div class="ev-stat">40%</div>
+      <div class="ev-text"><strong>Values Alignment Boosts Engagement</strong>Increase in engagement when brand values align with content. Gonzaga's values-driven identity enhances campaign authenticity and emotional resonance. <em>(SalesHub)</em></div>
+    </div>
+    <div class="evidence-item">
+      <div class="ev-stat">4.3×</div>
+      <div class="ev-text"><strong>Higher ROI from High Engagement Posts</strong>High-engagement NIL posts lead to a 20% boost in sales and 4.3× higher ROI. NIL partnerships drive conversion and revenue — not just awareness. <em>(eMarketer)</em></div>
+    </div>
+    <div class="evidence-item">
+      <div class="ev-stat">+50%</div>
+      <div class="ev-text"><strong>Women's Sports Audience Growth</strong>Global interest in women's sports rose from 45% in 2022 to 50% in 2024. Partnerships with female Gonzaga athletes offer access to a fast-growing, under-leveraged audience. <em>(Nielsen)</em></div>
+    </div>
+    <div class="evidence-item">
+      <div class="ev-stat">71%</div>
+      <div class="ev-text"><strong>Consumer Trust in Influencer Endorsements</strong>Of consumers trust opinions and product placements from influencers. Student-athletes function as trusted micro-influencers with authentic community relevance. <em>(Nielsen)</em></div>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>NIL Case Studies</h2><div class="line"></div></div>
+  <div class="card-grid col2">
+
+    <div class="case-card">
+      <div class="case-tag">Gonzaga</div>
+      <div class="case-title">Boost Mobile × Drew Timme</div>
+      <ul>
+        <li>Leveraged Gonzaga's national brand + Timme's star power</li>
+        <li><strong>Ranked #1 market performance nationwide</strong> — November 2021</li>
+        <li>54% month-over-month sales increase</li>
+        <li>79% year-over-year sales increase</li>
+        <li>Over 11,000 Instagram likes</li>
+      </ul>
+      <div class="takeaway">Gonzaga athletes convert awareness into direct sales, validating NIL as a performance-driven marketing investment.</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-tag">Healthcare</div>
+      <div class="case-title">Westrock Orthodontics × Univ. of Arkansas</div>
+      <ul>
+        <li>Basketball athlete promotes Invisalign journey</li>
+        <li>848,703 paid impressions</li>
+        <li>57,171 organic engagements</li>
+        <li>8,700 link clicks at 8% click-through rate</li>
+      </ul>
+      <div class="takeaway">NIL campaigns drive direct consumer action — especially effective for service-based local brands.</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-tag">Beverage</div>
+      <div class="case-title">Harmless Harvest — Multi-School Campaign</div>
+      <ul>
+        <li>17 Division I athletes across multiple schools</li>
+        <li>Athletes blending campus routines with sport-specific content</li>
+        <li>132,000+ accounts reached</li>
+        <li><strong>17% engagement rate</strong></li>
+      </ul>
+      <div class="takeaway">Authentic athlete-driven content consistently outperforms traditional influencer campaigns. Follower count matters less than relevance.</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-tag">Local Brand</div>
+      <div class="case-title">Flyway Brewing — Migration Celebration</div>
+      <ul>
+        <li>5 athletes across Arkansas and Oklahoma</li>
+        <li>15 posts generated 21.2% of campaign conversions</li>
+        <li>19,052 total entries</li>
+        <li>3.87% Instagram engagement rate <em>(platform avg: 1.22%)</em></li>
+      </ul>
+      <div class="takeaway">Even small-scale NIL activations can outperform platform benchmarks and contribute to conversion-focused outcomes.</div>
+    </div>
+
+  </div>
+
+  <div class="section-head"><h2>ROI Measurement Framework</h2><div class="line"></div></div>
+  <div class="card">
+    <p>NIL partnerships can be positioned as <strong>performance-driven marketing investments</strong> rather than traditional sponsorships. Gonzaga's strong brand equity further enhances these partnerships by increasing trust and perceived value. ROI is measured through:</p>
+    <div class="card-grid col2" style="margin-top:16px">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px">
+        <h4>Engagement Metrics</h4>
+        <p style="font-size:13px">Likes, comments, shares, saves, story views, link clicks, and click-through rates across platforms.</p>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px">
+        <h4>Conversion Activity</h4>
+        <p style="font-size:13px">In-store visits, promo code redemptions, loyalty program entries, and tracked sales lift during activation windows.</p>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px">
+        <h4>Reach &amp; Impressions</h4>
+        <p style="font-size:13px">Accounts reached, paid impressions, organic amplification, and total audience size across athlete channels.</p>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px">
+        <h4>Brand Lift Indicators</h4>
+        <p style="font-size:13px">Sentiment analysis, follower growth, brand search volume, and qualitative feedback from community engagement.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ PARTNER ANALYSIS ═══════════════ -->
+<div id="tab-partners" class="tab">
+
+  <h2>Partner Analysis</h2>
+  <p class="sub">We evaluated brands across 6 industries using a weighted scoring system, then applied qualitative filters for local decision-making access and execution feasibility.</p>
+
+  <div class="section-head"><h2>Scoring System</h2><div class="line"></div></div>
+  <div class="card-grid col2">
+    <div class="card">
+      <h4>How It Works</h4>
+      <p style="margin-bottom:14px">Brands are scored 1–5 on each metric. Scores are weighted and combined. Marketing budget is used as a <strong>feasibility filter</strong> (minimum $50,000 estimated budget required), not a scored metric.</p>
+      <div class="score-metric">
+        <div class="score-weight">35%</div>
+        <div>
+          <div class="score-name">Target Audience Fit</div>
+          <div class="score-desc">Alignment between brand audience and Gonzaga's fan base — strongest predictor of performance.</div>
+        </div>
+      </div>
+      <div class="score-metric">
+        <div class="score-weight">25%</div>
+        <div>
+          <div class="score-name">Prior Sports Spend</div>
+          <div class="score-desc">Prior investment signals familiarity with sponsorships and how to activate partnerships effectively.</div>
+        </div>
+      </div>
+      <div class="score-metric">
+        <div class="score-weight">25%</div>
+        <div>
+          <div class="score-name">Social Media Activity</div>
+          <div class="score-desc">NIL activations require digital amplification — active brands execute and measure more effectively.</div>
+        </div>
+      </div>
+      <div class="score-metric">
+        <div class="score-weight">15%</div>
+        <div>
+          <div class="score-name">Shared Gonzaga Values</div>
+          <div class="score-desc">Ensures partners reflect Gonzaga's identity, community focus, and institutional expectations.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Industries Evaluated</h4>
+      <p style="margin-bottom:16px">We compiled a comprehensive list of top brands across the Inland Northwest before narrowing to the top candidates in each sector.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        <span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">Healthcare</span>
+        <span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">Hospitality</span>
+        <span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">Retail</span>
+        <span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">Home Improvement</span>
+        <span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">Restaurants</span>
+        <span style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:13px">Services</span>
+      </div>
+      <div style="margin-top:20px;background:var(--surface);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 6px 6px 0;">
+        <p style="font-size:13px"><strong style="color:var(--text)">Beyond the Score:</strong> The scoring system was a starting point. Final recommendations also considered local decision-making access, activation fit, and realistic partnership pathways — factors the model alone can't capture.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Recommended Partners</h2><div class="line"></div></div>
+  <div class="card-grid col2">
+
+    <!-- Lighthouse -->
+    <div class="partner-card" style="border-top:3px solid var(--red)">
+      <div class="partner-header">
+        <div>
+          <div class="partner-name">Lighthouse Physical Therapy</div>
+          <div class="partner-industry">Healthcare / Sports Medicine · Spokane, WA</div>
+        </div>
+        <div class="score-badge"><div class="score-num">4.6</div><div class="score-lbl">Weighted Score</div></div>
+      </div>
+      <div class="partner-budget">Est. Marketing Budget: <span>$90,000</span></div>
+      <div class="score-bars">
+        <div class="score-bar-item"><div class="bar-label">Sports Spend</div><div class="dots">
+          <div class="dot filled red"></div><div class="dot filled red"></div><div class="dot filled red"></div><div class="dot filled red"></div><div class="dot filled red"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Audience Fit</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Social Media</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">GU Values</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div></div>
+      </div>
+      <p style="font-size:13px">Deeply embedded in Spokane's athletic community. Highest overall score. Strong alignment with Gonzaga athletics and existing investment in local sports.</p>
+      <div class="campaign-badge"><div class="badge-label">Top Campaign Concept</div><div class="badge-name">Injured Athlete Recovery Series</div><div class="badge-desc">Athlete filmed during real rehabilitation sessions with Lighthouse professionals, distributed across social platforms.</div></div>
+    </div>
+
+    <!-- Pint House -->
+    <div class="partner-card">
+      <div class="partner-header">
+        <div>
+          <div class="partner-name">Pint House Burgers and Brews</div>
+          <div class="partner-industry">Restaurant · Spokane, WA (2 locations)</div>
+        </div>
+        <div class="score-badge"><div class="score-num">3.85</div><div class="score-lbl">Weighted Score</div></div>
+      </div>
+      <div class="partner-budget">Est. Marketing Budget: <span>$93,000</span></div>
+      <div class="score-bars">
+        <div class="score-bar-item"><div class="bar-label">Sports Spend</div><div class="dots">
+          <div class="dot filled red"></div><div class="dot filled red"></div><div class="dot filled red"></div><div class="dot filled red"></div><div class="dot filled red"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Audience Fit</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Social Media</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">GU Values</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div></div>
+      </div>
+      <p style="font-size:13px">Well-known Spokane pub with strong ties to local sports community. Prior sports spend creates familiarity with partnerships. Low social media score is an NIL growth opportunity.</p>
+      <div class="campaign-badge"><div class="badge-label">Top Campaign Concept</div><div class="badge-name">Burger Bracket</div><div class="badge-desc">March Madness-style bracket where athletes create or select menu items. Fans vote on social media and in-restaurant.</div></div>
+    </div>
+
+    <!-- Froyo Earth -->
+    <div class="partner-card">
+      <div class="partner-header">
+        <div>
+          <div class="partner-name">Froyo Earth</div>
+          <div class="partner-industry">Food & Beverage · Spokane + Greater WA (7 locations)</div>
+        </div>
+        <div class="score-badge"><div class="score-num">3.8</div><div class="score-lbl">Weighted Score</div></div>
+      </div>
+      <div class="partner-budget">Est. Marketing Budget: <span>$38,000</span> <span style="color:#f85149;font-size:11px">(below $50K threshold — low-cost activations only)</span></div>
+      <div class="score-bars">
+        <div class="score-bar-item"><div class="bar-label">Sports Spend</div><div class="dots">
+          <div class="dot filled red"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Audience Fit</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Social Media</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">GU Values</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div></div>
+      </div>
+      <p style="font-size:13px">A staple in the Gonzaga community. Core customer base overlaps directly with Gonzaga students and fans. Ideal for engagement-driven, in-person activations.</p>
+      <div class="campaign-badge"><div class="badge-label">Top Campaign Concept</div><div class="badge-name">Athlete Flavor of the Month</div><div class="badge-desc">Limited-time froyo flavor co-created with a Gonzaga athlete. Chalkboard signage + social promotion + optional in-store appearance.</div></div>
+    </div>
+
+    <!-- URM -->
+    <div class="partner-card">
+      <div class="partner-header">
+        <div>
+          <div class="partner-name">URM (Rosauers, Yokes, Huckleberry's)</div>
+          <div class="partner-industry">Grocery / Food Distribution · ~250 NW locations</div>
+        </div>
+        <div class="score-badge"><div class="score-num">3.65</div><div class="score-lbl">Weighted Score</div></div>
+      </div>
+      <div class="partner-budget">Est. Marketing Budget: <span>$1.3B</span></div>
+      <div class="score-bars">
+        <div class="score-bar-item"><div class="bar-label">Sports Spend</div><div class="dots">
+          <div class="dot filled red"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Audience Fit</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Social Media</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">GU Values</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div></div>
+      </div>
+      <p style="font-size:13px">Deep roots in the Spokane community through recognizable retail brands. Large-scale opportunity with existing Foodservice Rewards loyalty infrastructure to leverage.</p>
+      <div class="campaign-badge"><div class="badge-label">Top Campaign Concept</div><div class="badge-name">"Zag Picks" Loyalty Program</div><div class="badge-desc">Athletes select weekly featured grocery items. Loyalty members earn double points on Zag Picks during activation windows.</div></div>
+    </div>
+
+    <!-- Northwest Window -->
+    <div class="partner-card">
+      <div class="partner-header">
+        <div>
+          <div class="partner-name">Northwest Window and Door</div>
+          <div class="partner-industry">Home Improvement · Spokane, WA (single location)</div>
+        </div>
+        <div class="score-badge"><div class="score-num">3.5</div><div class="score-lbl">Weighted Score</div></div>
+      </div>
+      <div class="partner-budget">Est. Marketing Budget: <span>$382,000</span></div>
+      <div class="score-bars">
+        <div class="score-bar-item"><div class="bar-label">Sports Spend</div><div class="dots">
+          <div class="dot filled red"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Audience Fit</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">Social Media</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+        </div></div>
+        <div class="score-bar-item"><div class="bar-label">GU Values</div><div class="dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div></div>
+      </div>
+      <p style="font-size:13px">Family-owned Spokane business with strong community ties. Limited sports sponsorship history makes this a first-time NIL partnership built around brand storytelling.</p>
+      <div class="campaign-badge"><div class="badge-label">Top Campaign Concept</div><div class="badge-name">"Through Their Window"</div><div class="badge-desc">Narrative content series using windows/doors as storytelling elements. Athletes share personal moments and reflections.</div></div>
+    </div>
+
+    <!-- Lukins & Annis -->
+    <div class="partner-card">
+      <div class="partner-header">
+        <div>
+          <div class="partner-name">Lukins &amp; Annis, P.S.</div>
+          <div class="partner-industry">Legal Services · Spokane, WA</div>
+        </div>
+        <div class="score-badge" style="border-color:var(--accent)"><div class="score-num" style="color:var(--accent)">Non-<br>Trad.</div><div class="score-lbl">Strategic Fit</div></div>
+      </div>
+      <div class="partner-budget">Est. Marketing Budget: <span>Qualified</span></div>
+      <p style="font-size:13px;margin-bottom:12px">Existing GU relationship via law school scholarships. White space opportunity — no current law firm NIL partnership at Gonzaga. Delivers tangible value beyond brand awareness through legal education and athlete empowerment.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <span style="background:var(--surface);border:1px solid var(--border);font-size:12px;padding:3px 10px;border-radius:4px">GU Scholarship Partner</span>
+        <span style="background:var(--surface);border:1px solid var(--border);font-size:12px;padding:3px 10px;border-radius:4px">Contract Literacy</span>
+        <span style="background:var(--surface);border:1px solid var(--border);font-size:12px;padding:3px 10px;border-radius:4px">NIL Compliance</span>
+      </div>
+      <div class="campaign-badge"><div class="badge-label">Top Campaign Concept</div><div class="badge-name">Lawyer vs. Athlete Challenge Series</div><div class="badge-desc">Short-form video series: attorneys and athletes face off in alternating sport/legal challenges — sports drills, trivia, and guessing games.</div></div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ═══════════════ CAMPAIGN CONCEPTS ═══════════════ -->
+<div id="tab-campaigns" class="tab">
+
+  <h2>Campaign Concepts</h2>
+  <p class="sub">Pitch-ready activations designed for execution feasibility, brand safety, and mutual value. Each concept prioritizes authenticity, scalability, and measurable ROI.</p>
+
+  <!-- Lighthouse -->
+  <div class="section-head"><h2>Lighthouse Physical Therapy</h2><div class="line"></div></div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Healthcare / Sports Medicine</div><div class="cd-name">Injured Athlete Recovery Series</div></div>
+      <div class="cd-tag">Video Content</div>
+    </div>
+    <p style="margin-bottom:14px">A Gonzaga student-athlete goes through a real recovery or rehabilitation session with a Lighthouse Physical Therapy professional. Content highlights specific exercises, routines, and guidance used to return to competition.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Builds strong credibility — shows Gonzaga athletes rely on Lighthouse for recovery</li>
+      <li>Provides educational value for viewers dealing with similar injuries</li>
+      <li>Positions Lighthouse as both expert resource and community partner</li>
+      <li>Highly repeatable across multiple athletes and sports</li>
+    </ul>
+  </div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Healthcare / Sports Medicine</div><div class="cd-name">Pregame Stretching & Warm-Up Routine</div></div>
+      <div class="cd-tag">Video Content</div>
+    </div>
+    <p style="margin-bottom:14px">A Gonzaga athlete walks viewers through their real pregame warm-up routine, designed by Lighthouse Physical Therapy. Showcases injury prevention, mobility, and performance preparation.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Pregame routines are highly engaging — fans are curious how elite athletes prepare</li>
+      <li>Reinforces Lighthouse's role in optimizing performance</li>
+      <li>Short-form and long-form video options for multiple platforms</li>
+    </ul>
+  </div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Healthcare / Sports Medicine</div><div class="cd-name">Community Injury Clinic with Gonzaga Athletes</div></div>
+      <div class="cd-tag">Live Event</div>
+    </div>
+    <p style="margin-bottom:14px">Lighthouse Physical Therapy hosts an in-person injury prevention and mobility clinic featuring Gonzaga athletes. Physical therapists lead demonstrations while athletes assist and engage with participants.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Reinforces Lighthouse's community presence</li>
+      <li>Positions Gonzaga athletes as role models beyond sport</li>
+      <li>Connects education, accessibility, and athlete credibility</li>
+      <li>Open to youth athletes, families, and community members</li>
+    </ul>
+  </div>
+
+  <!-- Pint House -->
+  <div class="section-head"><h2>Pint House Burgers and Brews</h2><div class="line"></div></div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Restaurant</div><div class="cd-name">Burger Bracket</div></div>
+      <div class="cd-tag">Seasonal · March Madness</div>
+    </div>
+    <p style="margin-bottom:14px">A tournament-style competition inspired by March Madness. Gonzaga student-athletes create or select a menu item that competes head-to-head in weekly matchups. Fans vote via Instagram and by ordering in-restaurant. The final winning item and athlete are crowned champion.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Leverages built-in March Madness excitement and seasonal timing</li>
+      <li>Encourages repeat visits to follow the bracket</li>
+      <li>Drives consistent social media engagement through voting mechanics</li>
+      <li>Creates urgency through limited-time discounts on featured items</li>
+      <li>Easy to track ROI through featured item sales and engagement metrics</li>
+    </ul>
+  </div>
+
+  <!-- Froyo Earth -->
+  <div class="section-head"><h2>Froyo Earth</h2><div class="line"></div></div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Food & Beverage</div><div class="cd-name">Athlete Flavor of the Month</div></div>
+      <div class="cd-tag">In-Store + Social</div>
+    </div>
+    <p style="margin-bottom:14px">A limited-time Athlete Flavor of the Month, co-created with a Gonzaga student-athlete. Each athlete collaborates with Froyo Earth to select or help create a flavor reflecting their personality or background. Athlete promotes the flavor on social media. Chalkboard signage highlights the athlete and flavor name in-store.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Creates curiosity and urgency — fans visit specifically to try the athlete's flavor</li>
+      <li>Increases engagement and average purchase size for customers already in store</li>
+      <li>Low cost, highly repeatable across multiple athletes per season</li>
+    </ul>
+  </div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Food & Beverage</div><div class="cd-name">Athlete Wednesdays — Inspired Bowl Combinations</div></div>
+      <div class="cd-tag">Weekly Recurring</div>
+    </div>
+    <p style="margin-bottom:14px">Weekly promotion featuring an athlete's go-to froyo bowl combination. Customers who recreate the exact bowl receive a 10% discount. Weekly social post highlights the athlete and their bowl. Optional athlete meet-and-greet during peak hours.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Encourages repeat weekly visits to follow new athlete picks</li>
+      <li>Drives social media engagement and athlete influence on purchasing behavior</li>
+      <li>Reinforces Froyo Earth's interactive, community brand identity</li>
+    </ul>
+  </div>
+
+  <!-- URM -->
+  <div class="section-head"><h2>URM (Rosauers, Yokes, Huckleberry's)</h2><div class="line"></div></div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Grocery / Food Distribution</div><div class="cd-name">"Zag Picks" Loyalty Program</div></div>
+      <div class="cd-tag">Loyalty Program</div>
+    </div>
+    <p style="margin-bottom:14px">Gonzaga athletes select weekly featured grocery items as their personal "Zag Picks." Foodservice Rewards members earn double points on Zag Picked items. Optional in-aisle signage or product stickers. Weekly social posts and email blasts highlight athlete picks. Purchases enter customers into sweepstakes for signed Gonzaga merchandise.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Ties athlete influence directly to purchasing behavior — measurable via redemptions</li>
+      <li>Leverages URM's existing loyalty infrastructure (no new system required)</li>
+      <li>Encourages repeat visits and tracks lift across stores</li>
+      <li>Scales from weekly to monthly depending on NIL agreement structure</li>
+    </ul>
+  </div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Grocery / Food Distribution</div><div class="cd-name">Grocery For Good</div></div>
+      <div class="cd-tag">Community Impact</div>
+    </div>
+    <p style="margin-bottom:14px">Community-driven food donation campaign led by Gonzaga athletes and teams. Customers donate non-perishable items in-store, benefiting local food banks. Each donated item counts as a sweepstakes entry with tiered rewards: 25 items = Gonzaga merch, 50 = signed merch, 100 = game tickets, 200 = meet & greet.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Reinforces URM's community leadership + Gonzaga's Jesuit emphasis on service</li>
+      <li>Generates goodwill, in-store traffic, and earned media</li>
+      <li>Authentic athlete involvement without relying on paid advertising</li>
+    </ul>
+  </div>
+
+  <!-- Northwest Window -->
+  <div class="section-head"><h2>Northwest Window and Door</h2><div class="line"></div></div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Home Improvement</div><div class="cd-name">"Through Their Window" Content Series</div></div>
+      <div class="cd-tag">Content Series</div>
+    </div>
+    <p style="margin-bottom:14px">A narrative-driven content series using windows and doors as both literal and symbolic storytelling elements. Gonzaga student-athletes share personal moments, routines, and reflections — offering audiences a "window" into their lives beyond competition. Sample episodes: "A Window of Opportunity," "A Window into Game Day," "What's on My Window?"</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Repeatable and scalable — can expand across multiple athletes and seasons</li>
+      <li>Low cost: relies on organic storytelling, not heavy production or paid media</li>
+      <li>Authentic storytelling builds emotional connection without overt sales messaging</li>
+      <li>Builds brand awareness among homeowners: Gonzaga parents, alumni, faculty, local community</li>
+    </ul>
+  </div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Home Improvement</div><div class="cd-name">"Kareo-Key"</div></div>
+      <div class="cd-tag">Social · Interactive</div>
+    </div>
+    <p style="margin-bottom:14px">A playful interactive campaign built on wordplay between "karaoke" and "keys." A Gonzaga athlete is teased "behind the door" through music, clues, and humor. Fans guess who is behind the door before it's unlocked and revealed. Intentionally unserious — designed to be fun, low-stakes, and highly shareable.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Guessing games and reveals naturally drive comments, shares, and saves</li>
+      <li>Simple graphics and short-form video make this easy to execute</li>
+      <li>Lets athletes show humor and individuality beyond sport</li>
+    </ul>
+  </div>
+
+  <!-- Lukins & Annis -->
+  <div class="section-head"><h2>Lukins &amp; Annis, P.S.</h2><div class="line"></div></div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Legal Services</div><div class="cd-name">Lawyer vs. Athlete Challenge Series</div></div>
+      <div class="cd-tag">Video Series</div>
+    </div>
+    <p style="margin-bottom:14px">A recurring short-form video series where Lukins & Annis attorneys and Gonzaga athletes face off in alternating challenges: sports drills, legal term guessing, sports vs. legal trivia, and quick quizzes. Shareable across social media platforms.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Makes legal education engaging and approachable for student audiences</li>
+      <li>Leverages athlete influence to normalize contract literacy among Gonzaga NIL athletes</li>
+      <li>Creates content that is entertaining, informative, and brand safe</li>
+      <li>Differentiates Lukins & Annis from competitors through NIL innovation</li>
+    </ul>
+  </div>
+
+  <div class="campaign-detail">
+    <div class="cd-header">
+      <div><div class="cd-company">Legal Services</div><div class="cd-name">Lawyer With an Athlete on Campus</div></div>
+      <div class="cd-tag">Live Activation</div>
+    </div>
+    <p style="margin-bottom:14px">A Gonzaga athlete and Lukins & Annis attorney host an on-campus activation booth on Bulldog Alley. Interactive formats include "Is It Illegal?" man-on-the-street trivia and "Petty Court" — a lighthearted dispute resolution booth ("We Settle Roommate Beefs"). Organic content generated through student participation.</p>
+    <h4>Why It Works</h4>
+    <ul class="why-list">
+      <li>Creates approachable, humorous legal content that feels accessible rather than intimidating</li>
+      <li>Generates organic social content from campus interactions</li>
+      <li>Builds trust in Lukins & Annis through association with Gonzaga athletes and community</li>
+    </ul>
+  </div>
+
+</div>
+<!-- end tabs -->
+
+</main>
+
+<footer>
+  Gonzaga Sport Consulting Group × Gonzaga NIL · Fall 2025 · Prepared by Paige Olson, Nate Galit, Lauren Smith, Kai Knudsen, Thomas Banzhof · Supervised by Jake Scalzo
+</footer>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
